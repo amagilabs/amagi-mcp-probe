@@ -85,8 +85,10 @@ def test_slow_start_reprobes_after_initialize_says_modern():
 
 
 def test_lenient_legacy_server_is_legacy():
-    # {} is not a DiscoverResult: fall back to initialize, which works
-    t, hs = era_connect("legacy-lenient")
+    # {} is not a DiscoverResult: fall back to initialize, which works.
+    # The server answers discover at once, so a long deadline costs nothing; it only keeps a
+    # busy machine's slow start from being read as "no answer to server/discover".
+    t, hs = era_connect("legacy-lenient", discover_timeout=60, timeout=60)
     t.close()
     assert hs.era == "legacy" and "without supportedVersions" in hs.fallback
 

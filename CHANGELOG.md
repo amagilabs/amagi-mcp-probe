@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 (2026-12-01)
+
+Test-only release. No change to the probe or its defaults.
+
+- `test_lenient_legacy_server_is_legacy` gives its connection a 60 s discover timeout. On a busy machine the fixture server could take more than 10 s to start, so the fallback reason read "no answer to server/discover" instead of "without supportedVersions".
+
 ## 0.2.0 (2026-10-29)
 
 MCP 2026-07-28 support. The probe now speaks both protocol eras and tells you which one each server uses.
