@@ -54,7 +54,8 @@ def test_modern_server_is_modern():
 
 
 def test_legacy_silent_falls_back_after_timeout():
-    t, hs = era_connect("legacy-silent", discover_timeout=1.5)
+    # discover must time out (1.5 s); the initialize after it gets a long deadline for a busy machine
+    t, hs = era_connect("legacy-silent", discover_timeout=1.5, timeout=60)
     t.close()
     assert hs.era == "legacy" and hs.protocol_version == "2025-11-25"
     assert "no answer to server/discover" in hs.fallback
@@ -272,7 +273,8 @@ def test_probe_can_skip_era_checks():
 
 
 def test_reports_show_era():
-    r = run("dual")
+    # long deadlines: if the second (initialize-only) start is slow, the server is reported "modern", not "dual"
+    r = run("dual", timeout=30, startup_timeout=60, discover_timeout=60)
     text = render_text([r])
     assert "protocol 2026-07-28, era dual (2026-07-28, 2025-11-25)" in text
     md = render_markdown([r])

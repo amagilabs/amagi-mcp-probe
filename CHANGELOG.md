@@ -5,6 +5,8 @@
 Test-only release. No change to the probe or its defaults.
 
 - `test_lenient_legacy_server_is_legacy` gives its connection a 60 s discover timeout. On a busy machine the fixture server could take more than 10 s to start, so the fallback reason read "no answer to server/discover" instead of "without supportedVersions".
+- `test_legacy_silent_falls_back_after_timeout` keeps its 1.5 s discover timeout but gives the `initialize` that follows 60 s.
+- `test_reports_show_era` gives the probe 60 s startup and discover timeouts. A slow second start made the `dual` server show as `modern`.
 
 ## 0.2.0 (2026-10-29)
 
